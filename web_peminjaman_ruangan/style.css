@@ -1,0 +1,161 @@
+/* --- Core Layout --- */
+body { 
+    background-color: #f8f9fa; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden; /* Mencegah scroll horizontal liar */
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+}
+
+/* --- Navigation & Navbar --- */
+.navbar-custom {
+    background: linear-gradient(130deg, rgb(70, 121, 162) 0%, rgba(0, 152, 79, 1) 60%, rgba(0, 172, 89, 1) 100%);
+    padding: 0.8rem 1rem;
+    z-index: 1030; /* Di atas sidebar mobile */
+}
+
+.navbar-custom .navbar-brand {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Sidebar System --- */
+.sidebar-wrapper {
+    min-height: calc(100vh - 56px);
+    background-color: white;
+    border-right: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-link {
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: all 0.2s ease;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.nav-link i {
+    width: 25px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background-color: #f0f7ff;
+    color: #0d6efd !important;
+    padding-left: 1.5rem; /* Efek geser yang lebih halus */
+}
+
+.active-link {
+    background-color: #e7f1ff;
+    color: #0d6efd !important;
+    font-weight: 700;
+    position: relative;
+}
+
+/* Indikator garis aktif yang lebih modern */
+.active-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    height: 60%;
+    width: 4px;
+    background-color: #0d6efd;
+    border-radius: 0 4px 4px 0;
+}
+
+/* --- Peta / SVG Container --- */
+.peta-container {
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    border: 1px solid #eee;
+}
+
+.svg-wrapper {
+    overflow: auto; /* Penting: agar peta bisa di-scroll di layar kecil */
+    border-radius: 8px;
+    background: #fdfdfd;
+    -webkit-overflow-scrolling: touch; /* Scroll halus di iOS */
+}
+
+object#svg-lantai {
+    width: 100%;
+    min-width: 600px; /* Mencegah denah terlalu kecil/gepeng di HP */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* --- Cards UI --- */
+.card-lantai {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    background: white;
+    height: 100%;
+}
+
+.card-lantai:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* --- Login Page --- */
+.login-container {
+    max-width: 400px;
+    width: 90%;
+    margin: auto; /* Menggunakan margin auto untuk flex center */
+    padding: 2rem 0;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 991.98px) {
+    .sidebar-wrapper {
+        border-right: none;
+        padding-top: 0;
+    }
+
+    .offcanvas-start {
+        width: 280px !important;
+    }
+
+    /* Memperbaiki padding konten saat sidebar jadi offcanvas */
+    main {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-custom .navbar-brand {
+        font-size: 0.9rem;
+    }
+
+    .peta-container {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+    }
+
+    /* Tombol konfirmasi di modal agar full width di HP */
+    .modal-footer .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
